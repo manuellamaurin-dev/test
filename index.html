@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sappho - Rencontres entre femmes</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Landing Page -->
+        <div id="page-landing" class="page active">
+            <div class="landing-container">
+                <div class="landing-hero">
+                    <div class="logo-large">
+                        <span class="logo-icon">&#9825;</span>
+                        <h1>Sappho</h1>
+                    </div>
+                    <p class="tagline">L'application de rencontres par et pour les femmes</p>
+                    <p class="subtitle">Un espace bienveillant pour rencontrer des femmes qui partagent vos envies</p>
+                </div>
+                <div class="landing-actions">
+                    <button class="btn btn-primary btn-lg" onclick="showPage('page-register')">Cr&eacute;er un compte</button>
+                    <button class="btn btn-outline btn-lg" onclick="showPage('page-login')">Se connecter</button>
+                </div>
+                <div class="landing-features">
+                    <div class="feature">
+                        <span class="feature-icon">&#10024;</span>
+                        <h3>Safe Space</h3>
+                        <p>Un environnement s&ucirc;r et respectueux</p>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">&#128156;</span>
+                        <h3>Matching</h3>
+                        <p>Trouvez des profils qui vous correspondent</p>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">&#128172;</span>
+                        <h3>Chat</h3>
+                        <p>Discutez en toute s&eacute;r&eacute;nit&eacute;</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Register Page -->
+        <div id="page-register" class="page">
+            <div class="auth-container">
+                <button class="btn-back" onclick="showPage('page-landing')">&larr; Retour</button>
+                <div class="auth-header">
+                    <span class="logo-icon small">&#9825;</span>
+                    <h2>Rejoignez Sappho</h2>
+                    <p>Cr&eacute;ez votre compte en quelques &eacute;tapes</p>
+                </div>
+                <form id="register-form" onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label for="reg-name">Pr&eacute;nom</label>
+                        <input type="text" id="reg-name" placeholder="Votre pr&eacute;nom" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email">Email</label>
+                        <input type="email" id="reg-email" placeholder="votre@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password">Mot de passe</label>
+                        <input type="password" id="reg-password" placeholder="Minimum 6 caract&egrave;res" required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-age">Date de naissance</label>
+                        <input type="date" id="reg-age" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg btn-full">S'inscrire</button>
+                </form>
+                <p class="auth-switch">D&eacute;j&agrave; un compte ? <a href="#" onclick="showPage('page-login')">Se connecter</a></p>
+            </div>
+        </div>
+
+        <!-- Login Page -->
+        <div id="page-login" class="page">
+            <div class="auth-container">
+                <button class="btn-back" onclick="showPage('page-landing')">&larr; Retour</button>
+                <div class="auth-header">
+                    <span class="logo-icon small">&#9825;</span>
+                    <h2>Bon retour !</h2>
+                    <p>Connectez-vous &agrave; votre compte</p>
+                </div>
+                <form id="login-form" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" placeholder="votre@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Mot de passe</label>
+                        <input type="password" id="login-password" placeholder="Votre mot de passe" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg btn-full">Se connecter</button>
+                </form>
+                <p class="auth-switch">Pas encore de compte ? <a href="#" onclick="showPage('page-register')">S'inscrire</a></p>
+            </div>
+        </div>
+
+        <!-- Profile Setup Page -->
+        <div id="page-profile-setup" class="page">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <h2>Compl&eacute;tez votre profil</h2>
+                    <p>Faites-vous conna&icirc;tre aupr&egrave;s de la communaut&eacute;</p>
+                </div>
+                <form id="profile-form" onsubmit="handleProfileSetup(event)">
+                    <div class="form-group">
+                        <label>Photo de profil</label>
+                        <div class="avatar-upload" onclick="document.getElementById('avatar-input').click()">
+                            <div id="avatar-preview" class="avatar-preview">
+                                <span>+</span>
+                            </div>
+                            <input type="file" id="avatar-input" accept="image/*" onchange="previewAvatar(event)" hidden>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="profile-bio">Bio</label>
+                        <textarea id="profile-bio" placeholder="Parlez de vous en quelques mots..." maxlength="300" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="profile-city">Ville</label>
+                        <input type="text" id="profile-city" placeholder="Votre ville">
+                    </div>
+                    <div class="form-group">
+                        <label for="profile-orientation">Orientation</label>
+                        <select id="profile-orientation">
+                            <option value="lesbienne">Lesbienne</option>
+                            <option value="bisexuelle">Bisexuelle</option>
+                            <option value="pansexuelle">Pansexuelle</option>
+                            <option value="queer">Queer</option>
+                            <option value="questioning">En questionnement</option>
+                            <option value="autre">Autre</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="profile-looking">Je recherche</label>
+                        <select id="profile-looking">
+                            <option value="relation">Une relation s&eacute;rieuse</option>
+                            <option value="casual">Quelque chose de d&eacute;contract&eacute;</option>
+                            <option value="friends">De nouvelles amies</option>
+                            <option value="unsure">Je ne sais pas encore</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Centres d'int&eacute;r&ecirc;t</label>
+                        <div class="interests-grid" id="interests-grid"></div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg btn-full">Commencer &agrave; d&eacute;couvrir</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Main App (after login) -->
+        <div id="page-app" class="page">
+            <!-- Bottom Navigation -->
+            <nav class="bottom-nav">
+                <button class="nav-item active" data-tab="discover" onclick="switchTab('discover')">
+                    <span class="nav-icon">&#9825;</span>
+                    <span class="nav-label">D&eacute;couvrir</span>
+                </button>
+                <button class="nav-item" data-tab="matches" onclick="switchTab('matches')">
+                    <span class="nav-icon">&#10024;</span>
+                    <span class="nav-label">Matchs</span>
+                    <span class="badge" id="match-badge" style="display:none">0</span>
+                </button>
+                <button class="nav-item" data-tab="messages" onclick="switchTab('messages')">
+                    <span class="nav-icon">&#128172;</span>
+                    <span class="nav-label">Messages</span>
+                    <span class="badge" id="msg-badge" style="display:none">0</span>
+                </button>
+                <button class="nav-item" data-tab="profile" onclick="switchTab('profile')">
+                    <span class="nav-icon">&#128100;</span>
+                    <span class="nav-label">Profil</span>
+                </button>
+            </nav>
+
+            <!-- Discover Tab -->
+            <div id="tab-discover" class="tab-content active">
+                <div class="app-header">
+                    <h2 class="header-logo"><span class="logo-icon tiny">&#9825;</span> Sappho</h2>
+                    <div class="header-actions">
+                        <button class="btn-icon" onclick="showFilters()">&#9776;</button>
+                    </div>
+                </div>
+                <div class="discover-container">
+                    <div id="card-stack" class="card-stack">
+                        <!-- Cards rendered by JS -->
+                    </div>
+                    <div id="no-more-cards" class="no-more-cards" style="display:none">
+                        <span class="empty-icon">&#128148;</span>
+                        <h3>Plus de profils pour le moment</h3>
+                        <p>Revenez plus tard pour d&eacute;couvrir de nouvelles personnes</p>
+                        <button class="btn btn-primary" onclick="resetDiscovery()">Recommencer</button>
+                    </div>
+                </div>
+                <div class="swipe-actions" id="swipe-actions">
+                    <button class="action-btn action-pass" onclick="swipeLeft()">
+                        <span>&#10007;</span>
+                    </button>
+                    <button class="action-btn action-superlike" onclick="superLike()">
+                        <span>&#9733;</span>
+                    </button>
+                    <button class="action-btn action-like" onclick="swipeRight()">
+                        <span>&#9825;</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Matches Tab -->
+            <div id="tab-matches" class="tab-content">
+                <div class="app-header">
+                    <h2>Mes Matchs</h2>
+                </div>
+                <div class="matches-container" id="matches-list">
+                    <div class="empty-state" id="no-matches">
+                        <span class="empty-icon">&#10024;</span>
+                        <h3>Pas encore de match</h3>
+                        <p>Continuez &agrave; d&eacute;couvrir des profils !</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Messages Tab -->
+            <div id="tab-messages" class="tab-content">
+                <div class="app-header">
+                    <h2>Messages</h2>
+                </div>
+                <div id="conversations-list" class="conversations-list">
+                    <div class="empty-state" id="no-messages">
+                        <span class="empty-icon">&#128172;</span>
+                        <h3>Aucune conversation</h3>
+                        <p>Matchez avec quelqu'un pour commencer &agrave; discuter</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Tab -->
+            <div id="tab-profile" class="tab-content">
+                <div class="app-header">
+                    <h2>Mon Profil</h2>
+                    <div class="header-actions">
+                        <button class="btn-icon" onclick="handleLogout()">&#9211;</button>
+                    </div>
+                </div>
+                <div class="profile-view" id="profile-view">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Page -->
+        <div id="page-chat" class="page">
+            <div class="chat-header">
+                <button class="btn-back" onclick="closeChat()">&larr;</button>
+                <div class="chat-user-info" id="chat-user-info">
+                    <div class="chat-avatar"></div>
+                    <span class="chat-username"></span>
+                </div>
+            </div>
+            <div class="chat-messages" id="chat-messages"></div>
+            <form class="chat-input-bar" onsubmit="sendMessage(event)">
+                <input type="text" id="chat-input" placeholder="Votre message..." autocomplete="off">
+                <button type="submit" class="btn-send">&#10148;</button>
+            </form>
+        </div>
+
+        <!-- Match Modal -->
+        <div id="match-modal" class="modal" style="display:none">
+            <div class="modal-content match-celebration">
+                <div class="match-hearts">&#128156; &#10024; &#128156;</div>
+                <h2>C'est un Match !</h2>
+                <p id="match-modal-text"></p>
+                <div class="match-modal-avatars" id="match-modal-avatars"></div>
+                <button class="btn btn-primary btn-lg" onclick="openChatFromMatch()">Envoyer un message</button>
+                <button class="btn btn-outline" onclick="closeMatchModal()">Continuer &agrave; d&eacute;couvrir</button>
+            </div>
+        </div>
+
+        <!-- Filter Modal -->
+        <div id="filter-modal" class="modal" style="display:none">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Filtres</h3>
+                    <button class="btn-close" onclick="closeFilters()">&times;</button>
+                </div>
+                <div class="form-group">
+                    <label for="filter-age-min">&Acirc;ge minimum: <span id="filter-age-min-val">18</span></label>
+                    <input type="range" id="filter-age-min" min="18" max="65" value="18" oninput="document.getElementById('filter-age-min-val').textContent=this.value">
+                </div>
+                <div class="form-group">
+                    <label for="filter-age-max">&Acirc;ge maximum: <span id="filter-age-max-val">50</span></label>
+                    <input type="range" id="filter-age-max" min="18" max="65" value="50" oninput="document.getElementById('filter-age-max-val').textContent=this.value">
+                </div>
+                <div class="form-group">
+                    <label for="filter-distance">Distance max: <span id="filter-distance-val">50</span> km</label>
+                    <input type="range" id="filter-distance" min="5" max="200" value="50" oninput="document.getElementById('filter-distance-val').textContent=this.value">
+                </div>
+                <button class="btn btn-primary btn-full" onclick="applyFilters()">Appliquer</button>
+            </div>
+        </div>
+
+        <!-- Toast -->
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
