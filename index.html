@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sappho - Rencontres entre femmes</title>
+    <title>Aura - Community Guide, Events & Travel</title>
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
     <div id="app">
@@ -14,31 +14,36 @@
             <div class="landing-container">
                 <div class="landing-hero">
                     <div class="logo-large">
-                        <span class="logo-icon">&#9825;</span>
-                        <h1>Sappho</h1>
+                        <div class="logo-star">&#10022;</div>
+                        <h1>Aura</h1>
                     </div>
-                    <p class="tagline">L'application de rencontres par et pour les femmes</p>
-                    <p class="subtitle">Un espace bienveillant pour rencontrer des femmes qui partagent vos envies</p>
+                    <p class="tagline">Your Community Guide</p>
+                    <p class="subtitle">Discover safe spaces, events, travel journeys & connect with your community</p>
                 </div>
                 <div class="landing-actions">
-                    <button class="btn btn-primary btn-lg" onclick="showPage('page-register')">Cr&eacute;er un compte</button>
-                    <button class="btn btn-outline btn-lg" onclick="showPage('page-login')">Se connecter</button>
+                    <button class="btn btn-primary btn-lg" onclick="showPage('page-register')">Create Account</button>
+                    <button class="btn btn-outline btn-lg" onclick="showPage('page-login')">Sign In</button>
                 </div>
                 <div class="landing-features">
                     <div class="feature">
-                        <span class="feature-icon">&#10024;</span>
-                        <h3>Safe Space</h3>
-                        <p>Un environnement s&ucirc;r et respectueux</p>
+                        <span class="feature-icon">&#128205;</span>
+                        <h3>The Guide</h3>
+                        <p>Find safe spaces near you</p>
                     </div>
                     <div class="feature">
-                        <span class="feature-icon">&#128156;</span>
-                        <h3>Matching</h3>
-                        <p>Trouvez des profils qui vous correspondent</p>
+                        <span class="feature-icon">&#128197;</span>
+                        <h3>Events</h3>
+                        <p>Discover events & gatherings</p>
                     </div>
                     <div class="feature">
-                        <span class="feature-icon">&#128172;</span>
-                        <h3>Chat</h3>
-                        <p>Discutez en toute s&eacute;r&eacute;nit&eacute;</p>
+                        <span class="feature-icon">&#9992;</span>
+                        <h3>Travel</h3>
+                        <p>Explore curated journeys</p>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">&#128101;</span>
+                        <h3>Connect</h3>
+                        <p>Build your community</p>
                     </div>
                 </div>
             </div>
@@ -47,259 +52,227 @@
         <!-- Register Page -->
         <div id="page-register" class="page">
             <div class="auth-container">
-                <button class="btn-back" onclick="showPage('page-landing')">&larr; Retour</button>
+                <button class="btn-back" onclick="showPage('page-landing')">&#8592; Back</button>
                 <div class="auth-header">
-                    <span class="logo-icon small">&#9825;</span>
-                    <h2>Rejoignez Sappho</h2>
-                    <p>Cr&eacute;ez votre compte en quelques &eacute;tapes</p>
+                    <div class="logo-star small">&#10022;</div>
+                    <h2>Join Aura</h2>
+                    <p>Create your account</p>
                 </div>
                 <form id="register-form" onsubmit="handleRegister(event)">
                     <div class="form-group">
-                        <label for="reg-name">Pr&eacute;nom</label>
-                        <input type="text" id="reg-name" placeholder="Votre pr&eacute;nom" required>
+                        <label for="reg-name">Name</label>
+                        <input type="text" id="reg-name" placeholder="Your name" required>
                     </div>
                     <div class="form-group">
                         <label for="reg-email">Email</label>
-                        <input type="email" id="reg-email" placeholder="votre@email.com" required>
+                        <input type="email" id="reg-email" placeholder="you@email.com" required>
                     </div>
                     <div class="form-group">
-                        <label for="reg-password">Mot de passe</label>
-                        <input type="password" id="reg-password" placeholder="Minimum 6 caract&egrave;res" required minlength="6">
+                        <label for="reg-password">Password</label>
+                        <input type="password" id="reg-password" placeholder="Min 6 characters" required minlength="6">
                     </div>
                     <div class="form-group">
-                        <label for="reg-age">Date de naissance</label>
-                        <input type="date" id="reg-age" required>
+                        <label for="reg-city">City</label>
+                        <input type="text" id="reg-city" placeholder="Your city">
                     </div>
-                    <button type="submit" class="btn btn-primary btn-lg btn-full">S'inscrire</button>
+                    <button type="submit" class="btn btn-primary btn-lg btn-full">Sign Up</button>
                 </form>
-                <p class="auth-switch">D&eacute;j&agrave; un compte ? <a href="#" onclick="showPage('page-login')">Se connecter</a></p>
+                <p class="auth-switch">Already have an account? <a href="#" onclick="showPage('page-login')">Sign In</a></p>
             </div>
         </div>
 
         <!-- Login Page -->
         <div id="page-login" class="page">
             <div class="auth-container">
-                <button class="btn-back" onclick="showPage('page-landing')">&larr; Retour</button>
+                <button class="btn-back" onclick="showPage('page-landing')">&#8592; Back</button>
                 <div class="auth-header">
-                    <span class="logo-icon small">&#9825;</span>
-                    <h2>Bon retour !</h2>
-                    <p>Connectez-vous &agrave; votre compte</p>
+                    <div class="logo-star small">&#10022;</div>
+                    <h2>Welcome Back</h2>
+                    <p>Sign in to your account</p>
                 </div>
                 <form id="login-form" onsubmit="handleLogin(event)">
                     <div class="form-group">
                         <label for="login-email">Email</label>
-                        <input type="email" id="login-email" placeholder="votre@email.com" required>
+                        <input type="email" id="login-email" placeholder="you@email.com" required>
                     </div>
                     <div class="form-group">
-                        <label for="login-password">Mot de passe</label>
-                        <input type="password" id="login-password" placeholder="Votre mot de passe" required>
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" placeholder="Your password" required>
                     </div>
-                    <button type="submit" class="btn btn-primary btn-lg btn-full">Se connecter</button>
+                    <button type="submit" class="btn btn-primary btn-lg btn-full">Sign In</button>
                 </form>
-                <p class="auth-switch">Pas encore de compte ? <a href="#" onclick="showPage('page-register')">S'inscrire</a></p>
+                <p class="auth-switch">No account yet? <a href="#" onclick="showPage('page-register')">Sign Up</a></p>
             </div>
         </div>
 
-        <!-- Profile Setup Page -->
-        <div id="page-profile-setup" class="page">
-            <div class="auth-container">
-                <div class="auth-header">
-                    <h2>Compl&eacute;tez votre profil</h2>
-                    <p>Faites-vous conna&icirc;tre aupr&egrave;s de la communaut&eacute;</p>
-                </div>
-                <form id="profile-form" onsubmit="handleProfileSetup(event)">
-                    <div class="form-group">
-                        <label>Photo de profil</label>
-                        <div class="avatar-upload" onclick="document.getElementById('avatar-input').click()">
-                            <div id="avatar-preview" class="avatar-preview">
-                                <span>+</span>
-                            </div>
-                            <input type="file" id="avatar-input" accept="image/*" onchange="previewAvatar(event)" hidden>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label for="profile-bio">Bio</label>
-                        <textarea id="profile-bio" placeholder="Parlez de vous en quelques mots..." maxlength="300" rows="3"></textarea>
-                    </div>
-                    <div class="form-group">
-                        <label for="profile-city">Ville</label>
-                        <input type="text" id="profile-city" placeholder="Votre ville">
-                    </div>
-                    <div class="form-group">
-                        <label for="profile-orientation">Orientation</label>
-                        <select id="profile-orientation">
-                            <option value="lesbienne">Lesbienne</option>
-                            <option value="bisexuelle">Bisexuelle</option>
-                            <option value="pansexuelle">Pansexuelle</option>
-                            <option value="queer">Queer</option>
-                            <option value="questioning">En questionnement</option>
-                            <option value="autre">Autre</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="profile-looking">Je recherche</label>
-                        <select id="profile-looking">
-                            <option value="relation">Une relation s&eacute;rieuse</option>
-                            <option value="casual">Quelque chose de d&eacute;contract&eacute;</option>
-                            <option value="friends">De nouvelles amies</option>
-                            <option value="unsure">Je ne sais pas encore</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>Centres d'int&eacute;r&ecirc;t</label>
-                        <div class="interests-grid" id="interests-grid"></div>
-                    </div>
-                    <button type="submit" class="btn btn-primary btn-lg btn-full">Commencer &agrave; d&eacute;couvrir</button>
-                </form>
-            </div>
-        </div>
-
-        <!-- Main App (after login) -->
+        <!-- Main App -->
         <div id="page-app" class="page">
             <!-- Bottom Navigation -->
             <nav class="bottom-nav">
-                <button class="nav-item active" data-tab="discover" onclick="switchTab('discover')">
-                    <span class="nav-icon">&#9825;</span>
-                    <span class="nav-label">D&eacute;couvrir</span>
+                <button class="nav-item active" data-tab="guide" onclick="switchTab('guide')">
+                    <span class="nav-icon">&#128205;</span>
+                    <span class="nav-label">The Guide</span>
                 </button>
-                <button class="nav-item" data-tab="matches" onclick="switchTab('matches')">
-                    <span class="nav-icon">&#10024;</span>
-                    <span class="nav-label">Matchs</span>
-                    <span class="badge" id="match-badge" style="display:none">0</span>
+                <button class="nav-item" data-tab="events" onclick="switchTab('events')">
+                    <span class="nav-icon">&#128197;</span>
+                    <span class="nav-label">Events</span>
                 </button>
-                <button class="nav-item" data-tab="messages" onclick="switchTab('messages')">
-                    <span class="nav-icon">&#128172;</span>
-                    <span class="nav-label">Messages</span>
-                    <span class="badge" id="msg-badge" style="display:none">0</span>
+                <button class="nav-item nav-center" data-tab="travel" onclick="switchTab('travel')">
+                    <span class="nav-icon-center">&#9992;</span>
+                </button>
+                <button class="nav-item" data-tab="connect" onclick="switchTab('connect')">
+                    <span class="nav-icon">&#128101;</span>
+                    <span class="nav-label">Connect</span>
                 </button>
                 <button class="nav-item" data-tab="profile" onclick="switchTab('profile')">
                     <span class="nav-icon">&#128100;</span>
-                    <span class="nav-label">Profil</span>
+                    <span class="nav-label">Profile</span>
                 </button>
             </nav>
 
-            <!-- Discover Tab -->
-            <div id="tab-discover" class="tab-content active">
+            <!-- ====== THE GUIDE TAB ====== -->
+            <div id="tab-guide" class="tab-content active">
                 <div class="app-header">
-                    <h2 class="header-logo"><span class="logo-icon tiny">&#9825;</span> Sappho</h2>
-                    <div class="header-actions">
-                        <button class="btn-icon" onclick="showFilters()">&#9776;</button>
+                    <button class="btn-header-icon">&#8592;</button>
+                    <h2>The Guide</h2>
+                    <button class="btn-header-icon" onclick="openSearchModal()">&#128269;</button>
+                </div>
+
+                <!-- Map Section -->
+                <div class="map-container" id="map-container">
+                    <div class="map-placeholder">
+                        <div class="map-grid"></div>
+                        <div class="map-pin" style="top:30%;left:35%">
+                            <span class="pin-dot"></span>
+                            <span class="pin-label">Queer & Black Collective - London</span>
+                        </div>
+                        <div class="map-pin" style="top:45%;left:55%">
+                            <span class="pin-dot gold"></span>
+                            <span class="pin-label">Custom Map Pins</span>
+                        </div>
+                        <div class="map-pin" style="top:60%;left:40%">
+                            <span class="pin-dot"></span>
+                            <span class="pin-label">Unity Cafe</span>
+                        </div>
+                        <div class="map-pin" style="top:50%;left:25%">
+                            <span class="pin-dot gold"></span>
+                            <span class="pin-label">Prism Bookstore</span>
+                        </div>
                     </div>
                 </div>
-                <div class="discover-container">
-                    <div id="card-stack" class="card-stack">
-                        <!-- Cards rendered by JS -->
-                    </div>
-                    <div id="no-more-cards" class="no-more-cards" style="display:none">
-                        <span class="empty-icon">&#128148;</span>
-                        <h3>Plus de profils pour le moment</h3>
-                        <p>Revenez plus tard pour d&eacute;couvrir de nouvelles personnes</p>
-                        <button class="btn btn-primary" onclick="resetDiscovery()">Recommencer</button>
-                    </div>
+
+                <!-- Safe Spaces Section -->
+                <div class="section-header">
+                    <h3>Safe Spaces</h3>
+                    <span class="section-subtitle">Carousel</span>
                 </div>
-                <div class="swipe-actions" id="swipe-actions">
-                    <button class="action-btn action-pass" onclick="swipeLeft()">
-                        <span>&#10007;</span>
-                    </button>
-                    <button class="action-btn action-superlike" onclick="superLike()">
-                        <span>&#9733;</span>
-                    </button>
-                    <button class="action-btn action-like" onclick="swipeRight()">
-                        <span>&#9825;</span>
-                    </button>
+                <div class="places-scroll" id="places-scroll">
+                    <!-- Filled by JS -->
                 </div>
             </div>
 
-            <!-- Matches Tab -->
-            <div id="tab-matches" class="tab-content">
+            <!-- ====== EVENTS TAB ====== -->
+            <div id="tab-events" class="tab-content">
                 <div class="app-header">
-                    <h2>Mes Matchs</h2>
+                    <button class="btn-header-icon">&#8592;</button>
+                    <h2>Events</h2>
+                    <div class="header-right-icons">
+                        <button class="btn-header-icon">&#128278;</button>
+                        <button class="btn-header-icon">&#128278;</button>
+                    </div>
                 </div>
-                <div class="matches-container" id="matches-list">
-                    <div class="empty-state" id="no-matches">
-                        <span class="empty-icon">&#10024;</span>
-                        <h3>Pas encore de match</h3>
-                        <p>Continuez &agrave; d&eacute;couvrir des profils !</p>
+                <div class="events-list" id="events-list">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+
+            <!-- ====== TRAVEL TAB ====== -->
+            <div id="tab-travel" class="tab-content">
+                <div class="app-header">
+                    <button class="btn-header-icon">&#8592;</button>
+                    <h2>Travel</h2>
+                    <button class="btn-header-icon">&#128269;</button>
+                </div>
+                <div class="travel-content">
+                    <h3 class="travel-section-title">Aura Journeys</h3>
+                    <div class="journeys-list" id="journeys-list">
+                        <!-- Filled by JS -->
                     </div>
                 </div>
             </div>
 
-            <!-- Messages Tab -->
-            <div id="tab-messages" class="tab-content">
+            <!-- ====== CONNECT TAB ====== -->
+            <div id="tab-connect" class="tab-content">
                 <div class="app-header">
-                    <h2>Messages</h2>
+                    <button class="btn-header-icon">&#8592;</button>
+                    <h2>Connect</h2>
+                    <button class="btn-header-icon">&#128269;</button>
                 </div>
-                <div id="conversations-list" class="conversations-list">
-                    <div class="empty-state" id="no-messages">
-                        <span class="empty-icon">&#128172;</span>
-                        <h3>Aucune conversation</h3>
-                        <p>Matchez avec quelqu'un pour commencer &agrave; discuter</p>
+                <div class="connect-content">
+                    <!-- Discover Connections -->
+                    <div class="connect-section">
+                        <h3>Discover Connections</h3>
+                        <div class="connections-scroll" id="connections-scroll">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Groups -->
+                    <div class="connect-section">
+                        <div class="section-header-row">
+                            <h3>Groups</h3>
+                            <a href="#" class="see-all">See all</a>
+                        </div>
+                        <div class="groups-scroll" id="groups-scroll">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Social Feed -->
+                    <div class="social-feed" id="social-feed">
+                        <!-- Filled by JS -->
                     </div>
                 </div>
             </div>
 
-            <!-- Profile Tab -->
+            <!-- ====== PROFILE TAB ====== -->
             <div id="tab-profile" class="tab-content">
                 <div class="app-header">
-                    <h2>Mon Profil</h2>
-                    <div class="header-actions">
-                        <button class="btn-icon" onclick="handleLogout()">&#9211;</button>
-                    </div>
+                    <h2>Profile & Settings</h2>
                 </div>
-                <div class="profile-view" id="profile-view">
-                    <!-- Rendered by JS -->
+                <div class="profile-content" id="profile-content">
+                    <!-- Filled by JS -->
                 </div>
             </div>
         </div>
 
-        <!-- Chat Page -->
-        <div id="page-chat" class="page">
-            <div class="chat-header">
-                <button class="btn-back" onclick="closeChat()">&larr;</button>
-                <div class="chat-user-info" id="chat-user-info">
-                    <div class="chat-avatar"></div>
-                    <span class="chat-username"></span>
-                </div>
-            </div>
-            <div class="chat-messages" id="chat-messages"></div>
-            <form class="chat-input-bar" onsubmit="sendMessage(event)">
-                <input type="text" id="chat-input" placeholder="Votre message..." autocomplete="off">
-                <button type="submit" class="btn-send">&#10148;</button>
-            </form>
-        </div>
-
-        <!-- Match Modal -->
-        <div id="match-modal" class="modal" style="display:none">
-            <div class="modal-content match-celebration">
-                <div class="match-hearts">&#128156; &#10024; &#128156;</div>
-                <h2>C'est un Match !</h2>
-                <p id="match-modal-text"></p>
-                <div class="match-modal-avatars" id="match-modal-avatars"></div>
-                <button class="btn btn-primary btn-lg" onclick="openChatFromMatch()">Envoyer un message</button>
-                <button class="btn btn-outline" onclick="closeMatchModal()">Continuer &agrave; d&eacute;couvrir</button>
-            </div>
-        </div>
-
-        <!-- Filter Modal -->
-        <div id="filter-modal" class="modal" style="display:none">
+        <!-- Search Modal -->
+        <div id="search-modal" class="modal" style="display:none">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h3>Filtres</h3>
-                    <button class="btn-close" onclick="closeFilters()">&times;</button>
+                    <h3>Search Places</h3>
+                    <button class="btn-close" onclick="closeSearchModal()">&#10005;</button>
                 </div>
                 <div class="form-group">
-                    <label for="filter-age-min">&Acirc;ge minimum: <span id="filter-age-min-val">18</span></label>
-                    <input type="range" id="filter-age-min" min="18" max="65" value="18" oninput="document.getElementById('filter-age-min-val').textContent=this.value">
+                    <input type="text" id="search-input" placeholder="Search safe spaces, events..." oninput="handleSearch(this.value)">
                 </div>
-                <div class="form-group">
-                    <label for="filter-age-max">&Acirc;ge maximum: <span id="filter-age-max-val">50</span></label>
-                    <input type="range" id="filter-age-max" min="18" max="65" value="50" oninput="document.getElementById('filter-age-max-val').textContent=this.value">
-                </div>
-                <div class="form-group">
-                    <label for="filter-distance">Distance max: <span id="filter-distance-val">50</span> km</label>
-                    <input type="range" id="filter-distance" min="5" max="200" value="50" oninput="document.getElementById('filter-distance-val').textContent=this.value">
-                </div>
-                <button class="btn btn-primary btn-full" onclick="applyFilters()">Appliquer</button>
+                <div id="search-results"></div>
+            </div>
+        </div>
+
+        <!-- Event Detail Modal -->
+        <div id="event-modal" class="modal" style="display:none">
+            <div class="modal-content modal-large">
+                <button class="btn-close modal-close-abs" onclick="closeEventModal()">&#10005;</button>
+                <div id="event-modal-body"></div>
+            </div>
+        </div>
+
+        <!-- Journey Detail Modal -->
+        <div id="journey-modal" class="modal" style="display:none">
+            <div class="modal-content modal-large">
+                <button class="btn-close modal-close-abs" onclick="closeJourneyModal()">&#10005;</button>
+                <div id="journey-modal-body"></div>
             </div>
         </div>
 
